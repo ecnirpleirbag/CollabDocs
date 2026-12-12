@@ -1,0 +1,226 @@
+{
+  "info": {
+    "_postman_id": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+    "name": "CollabDocs API",
+    "description": "Postman collection covering all 17 endpoints for CollabDocs.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:8000" },
+    { "key": "user_id", "value": "" },
+    { "key": "member_user_id", "value": "" },
+    { "key": "workspace_id", "value": "" },
+    { "key": "document_id", "value": "" },
+    { "key": "parent_comment_id", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Create User",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"first_name\": \"Alice\",\n  \"last_name\": \"Johnson\",\n  \"email\": \"alice@example.com\",\n  \"phone\": \"+15551234567\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/api/users/", "host": ["{{base_url}}"], "path": ["api", "users", ""] }
+          }
+        },
+        {
+          "name": "Get User by ID",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/api/users/{{user_id}}/", "host": ["{{base_url}}"], "path": ["api", "users", "{{user_id}}", ""] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Workspaces",
+      "item": [
+        {
+          "name": "Create Workspace",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Engineering Docs\",\n  \"owner\": \"{{user_id}}\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/api/workspaces/", "host": ["{{base_url}}"], "path": ["api", "workspaces", ""] }
+          }
+        },
+        {
+          "name": "Get Workspace by ID",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/api/workspaces/{{workspace_id}}/", "host": ["{{base_url}}"], "path": ["api", "workspaces", "{{workspace_id}}", ""] }
+          }
+        },
+        {
+          "name": "Add Workspace Member",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user\": \"{{member_user_id}}\",\n  \"role\": \"editor\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/api/workspaces/{{workspace_id}}/members/", "host": ["{{base_url}}"], "path": ["api", "workspaces", "{{workspace_id}}", "members", ""] }
+          }
+        },
+        {
+          "name": "List Workspace Members",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/api/workspaces/{{workspace_id}}/members/", "host": ["{{base_url}}"], "path": ["api", "workspaces", "{{workspace_id}}", "members", ""] }
+          }
+        },
+        {
+          "name": "Get Workspace Summary",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/api/workspaces/{{workspace_id}}/summary/", "host": ["{{base_url}}"], "path": ["api", "workspaces", "{{workspace_id}}", "summary", ""] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Documents",
+      "item": [
+        {
+          "name": "Create Document",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Architecture Spec\",\n  \"content\": \"Initial architecture draft.\",\n  \"workspace\": \"{{workspace_id}}\",\n  \"created_by\": \"{{user_id}}\",\n  \"status\": \"draft\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/api/documents/", "host": ["{{base_url}}"], "path": ["api", "documents", ""] }
+          }
+        },
+        {
+          "name": "Update Document",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Architecture Spec v2\",\n  \"content\": \"Updated architecture with PostgreSQL details.\",\n  \"workspace\": \"{{workspace_id}}\",\n  \"created_by\": \"{{user_id}}\",\n  \"saved_by\": \"{{user_id}}\",\n  \"status\": \"published\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/api/documents/{{document_id}}/", "host": ["{{base_url}}"], "path": ["api", "documents", "{{document_id}}", ""] }
+          }
+        },
+        {
+          "name": "List & Filter Documents",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/documents/?workspace={{workspace_id}}&status=published&search=Architecture",
+              "host": ["{{base_url}}"],
+              "path": ["api", "documents", ""],
+              "query": [
+                { "key": "workspace", "value": "{{workspace_id}}" },
+                { "key": "status", "value": "published" },
+                { "key": "search", "value": "Architecture" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "List Document Versions",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/api/documents/{{document_id}}/versions/", "host": ["{{base_url}}"], "path": ["api", "documents", "{{document_id}}", "versions", ""] }
+          }
+        },
+        {
+          "name": "Get Document Stats",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/api/documents/{{document_id}}/stats/", "host": ["{{base_url}}"], "path": ["api", "documents", "{{document_id}}", "stats", ""] }
+          }
+        },
+        {
+          "name": "Add Tags to Document",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tags\": [\"python\", \"django\"]\n}"
+            },
+            "url": { "raw": "{{base_url}}/api/documents/{{document_id}}/tags/", "host": ["{{base_url}}"], "path": ["api", "documents", "{{document_id}}", "tags", ""] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Comments",
+      "item": [
+        {
+          "name": "Add Comment or Reply",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"document\": \"{{document_id}}\",\n  \"author\": \"{{user_id}}\",\n  \"content\": \"Looks great!\",\n  \"parent\": null\n}"
+            },
+            "url": { "raw": "{{base_url}}/api/comments/", "host": ["{{base_url}}"], "path": ["api", "comments", ""] }
+          }
+        },
+        {
+          "name": "List Threaded Comments for Document",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/comments/?document={{document_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "comments", ""],
+              "query": [{ "key": "document", "value": "{{document_id}}" }]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tags",
+      "item": [
+        {
+          "name": "Create Tag",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"backend\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/api/tags/", "host": ["{{base_url}}"], "path": ["api", "tags", ""] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Audit Logs",
+      "item": [
+        {
+          "name": "List Audit Logs",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/audit-logs/?actor={{user_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "audit-logs", ""],
+              "query": [{ "key": "actor", "value": "{{user_id}}" }]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
