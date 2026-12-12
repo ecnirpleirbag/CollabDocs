@@ -74,4 +74,4 @@ Backend REST API for **CollabDocs**, built with **Django**, **Django REST Framew
 Import `CollabDocs.postman_collection.json` from the repository root into Postman.
 
 ## Demo Video
-- **Loom / Google Drive Link**: `<Add your 5-10 min demo video link here>`
+- **Google Drive Link**: https://drive.google.com/drive/folders/15kwp9Yr9f54R-a8ceztOhfosp8njPtY-?usp=sharing
